@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#061024">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Prêt à Porter a Pois Christmas Run</title>
+<meta name="description" content="Il gioco di Natale di Prêt à Porter a Pois, moda e shopping tour a Roma.">
+<link rel="icon" href="assets/loghi/icona-192.png">
+<link rel="apple-touch-icon" href="assets/loghi/icona-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="bg"></canvas>
+<canvas id="fg"></canvas>
+<div id="vignetta"></div>
+
+<svg id="luna-slitta" viewBox="0 -4 120 44" aria-hidden="true"><use href="#sl"/></svg>
+
+<div id="badge-test" hidden>VERSIONE DI PROVA</div>
+
+<!-- SCHERMATA INIZIALE -->
+<section id="s-start" class="schermo">
+  <button class="b-audio tondo" aria-label="Audio"></button>
+  <div class="start-wrap">
+    <div class="start-titolo">
+      <div class="marchi">
+        <img src="assets/loghi/logo-512.png" alt="Prêt à Porter a Pois" class="logo-gd">
+      </div>
+      <div class="titolo"><span class="x">Christmas</span><span class="r">RUN</span></div>
+    </div>
+    <div class="start-form">
+      <form id="f-start" class="vetro" novalidate autocomplete="on">
+        <label class="campo"><span>NOME</span><input id="in-nome" name="given-name" autocomplete="given-name" maxlength="30" enterkeyhint="next" placeholder="Il tuo nome"></label>
+        <label class="campo"><span>COGNOME</span><input id="in-cognome" name="family-name" autocomplete="family-name" maxlength="30" enterkeyhint="go" placeholder="Il tuo cognome"></label>
+        <p class="errore" id="err-start" role="alert"></p>
+        <button class="b-via" type="submit"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>Inizia la consegna</button>
+      </form>
+      <button class="b-link" data-vai="classifica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Guarda la classifica</button>
+    </div>
+  </div>
+</section>
+
+<!-- GIOCO -->
+<section id="s-game" class="schermo" hidden>
+  <div class="hud">
+    <div class="hud-sx">
+      <div class="h-punti"><b id="h-punti">0</b><span>PUNTI</span></div>
+      <div class="h-molt" id="h-molt" hidden>x2</div>
+    </div>
+    <div class="hud-centro">
+      <div class="h-tempo" id="h-tempo">1:30</div>
+      <div class="h-barra"><i id="h-barra"></i></div>
+    </div>
+    <div class="hud-dx">
+      <button class="tondo" id="b-pausa" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button>
+      <button class="b-audio tondo" aria-label="Audio"></button>
+    </div>
+  </div>
+  <div id="h-scudo" hidden><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .7-5.3 4.7 1.6 7L12 17.3 5.7 21l1.6-7L2 9.3l7-.7z" fill="currentColor"/></svg><span>SCUDO</span><i><b id="h-scudo-b"></b></i></div>
+  <div id="conto"></div>
+  <div id="suggerimento">Tocca e trascina per guidare la slitta</div>
+  <div id="joy"><div class="base"></div><div class="knob"></div></div>
+  <div id="pausa" class="velo" hidden>
+    <div class="vetro pausa-box">
+      <h2>Pausa</h2>
+      <button class="b-via" id="b-riprendi">Riprendi</button>
+      <button class="b-link" id="b-esci">Esci dalla partita</button>
+    </div>
+  </div>
+</section>
+
+<!-- SCHERMATA FINALE -->
+<section id="s-end" class="schermo" hidden>
+  <div class="end-wrap">
+    <div class="end-alto">
+      <div class="palline" id="palline"></div>
+      <h1 class="buon-natale">Buon Natale</h1>
+      <div class="anno">E FELICE <span id="e-anno">2027</span></div>
+    </div>
+    <div class="end-basso">
+      <div class="messaggio">
+        <svg class="stella" viewBox="0 0 24 24"><path d="M12 1.5l2.6 7.2 7.6.3-6 4.7 2.1 7.3L12 16.8 5.7 21l2.1-7.3-6-4.7 7.6-.3z" fill="#ffd27a"/></svg>
+        <p>Il team di Prêt à Porter a Pois augura a tutte le clienti un Natale elegante e un <span class="anno-msg">2027</span> pieno di <span>stile, sorrisi e shopping</span>.</p>
+        <div class="firma"><i></i>PRÊT À PORTER A POIS<i></i></div>
+      </div>
+      <div class="risultato">
+        <b id="e-nome">Mario Rossi</b>
+        <span id="e-punti">0 punti</span><span id="e-regali">0 regali</span><span id="e-posto">–</span>
+      </div>
+      <div class="record" id="e-record" hidden>Nuovo record personale!</div>
+      <button class="b-salva" id="b-salva"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Salva il biglietto</button>
+      <div class="riga-btn">
+        <button class="b-oro" id="b-ancora">Gioca ancora</button>
+        <button class="b-scuro" data-vai="classifica">Classifica</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLASSIFICA -->
+<section id="s-board" class="schermo" hidden>
+  <div class="board-wrap vetro">
+    <h2>Classifica</h2>
+    <div class="board-sub" id="board-sub"></div>
+    <ol id="board-lista"></ol>
+    <button class="b-via" id="b-indietro">Indietro</button>
+    <button class="b-link" id="b-svuota" hidden>Svuota la classifica di prova</button>
+  </div>
+</section>
+
+<svg width="0" height="0" style="position:absolute"><defs><g id="sl" fill="#081226">
+ <path d="M6 31 Q3 37 10 37 L46 37 Q52 37 53 31" stroke="#081226" stroke-width="2.2" fill="none"/>
+ <path d="M12 33 L14 20 Q14 17 18 17 L36 17 Q46 17 46 26 L46 33Z"/>
+ <circle cx="27" cy="11" r="4"/><path d="M21 18 Q22 12 27 13 Q33 13 33 18Z"/><path d="M24 8 L30 4 L33 9Z"/>
+ <path d="M46 22 L64 17 M46 24 L92 15" stroke="#081226" stroke-width="1" fill="none"/>
+ <ellipse cx="70" cy="17" rx="8" ry="3.6"/><path d="M75 15 L79 9 L81 10 L78 16Z"/><ellipse cx="81.5" cy="8.6" rx="3" ry="1.8"/>
+ <path d="M80 7 L79 2 M79 4 L77 2 M80.5 6.5 L83 1.5 M82 4 L84.5 3" stroke="#081226" stroke-width="1" fill="none"/>
+ <path d="M64 19 L60 24 M66 19 L64 25 M74 19 L79 23 M76 18 L80 21" stroke="#081226" stroke-width="1.4" fill="none"/>
+ <ellipse cx="98" cy="13" rx="8" ry="3.6"/><path d="M103 11 L107 5 L109 6 L106 12Z"/><ellipse cx="109.5" cy="4.6" rx="3" ry="1.8"/>
+ <path d="M108 3 L107 -1 M107 1 L105 -1 M108.5 2.5 L111 -1.5 M110 0 L112.5 -1" stroke="#081226" stroke-width="1" fill="none"/>
+ <path d="M92 15 L88 20 M94 15 L92 21 M102 15 L107 19 M104 14 L108 17" stroke="#081226" stroke-width="1.4" fill="none"/>
+</g></defs></svg>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
